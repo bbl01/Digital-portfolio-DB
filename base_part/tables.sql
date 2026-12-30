@@ -3,7 +3,7 @@ CREATE SCHEMA portfolio;
 
 -- 1
 CREATE TABLE portfolio.school (
-    school_id INT PRIMARY KEY,
+    school_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     city VARCHAR(100) NOT NULL,
     school_type VARCHAR(20) NOT NULL CHECK (school_type IN ('school','lyceum','gymnasium','college')),
@@ -12,7 +12,7 @@ CREATE TABLE portfolio.school (
 
 -- 2
 CREATE TABLE portfolio.study_direction (
-    direction_id INT PRIMARY KEY,
+    direction_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     code VARCHAR(20) NOT NULL UNIQUE,
     name VARCHAR(255) NOT NULL,
     institute VARCHAR(255) NOT NULL,
@@ -21,7 +21,7 @@ CREATE TABLE portfolio.study_direction (
 
 -- 3
 CREATE TABLE portfolio.achievement_kind (
-    kind_id INT PRIMARY KEY,
+    kind_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     category VARCHAR(30) NOT NULL CHECK (category IN ('olympiad','hackathon','conference','publication','competition','other')),
     base_points INT NOT NULL CHECK (base_points >= 0),
@@ -31,7 +31,7 @@ CREATE TABLE portfolio.achievement_kind (
 
 -- 4
 CREATE TABLE portfolio.event_type (
-    event_type_id INT PRIMARY KEY,
+    event_type_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
     event_format VARCHAR(20) NOT NULL CHECK (event_format IN ('online','offline','hybrid')),
     description TEXT NOT NULL,
@@ -44,7 +44,7 @@ CREATE TABLE portfolio.event_type (
 
 -- 5
 CREATE TABLE portfolio.person (
-    person_id INT PRIMARY KEY,
+    person_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     full_name VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL CHECK (email ~ '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'),
     phone VARCHAR(16) UNIQUE CHECK (phone ~ '^\+[0-9]{11,15}$'),
@@ -67,7 +67,7 @@ CREATE TABLE portfolio.person_direction_interest (
 
 -- 7
 CREATE TABLE portfolio.event (
-    event_id INT PRIMARY KEY,
+    event_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     event_type_id INT NOT NULL REFERENCES portfolio.event_type(event_type_id) ON DELETE NO ACTION,
     event_level VARCHAR(20) NOT NULL CHECK (event_level IN ('районный','городской','региональный','всероссийский','международный')),
@@ -76,7 +76,7 @@ CREATE TABLE portfolio.event (
 
 -- 8
 CREATE TABLE portfolio.achievement (
-    achievement_id INT PRIMARY KEY,
+    achievement_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     person_id INT NOT NULL REFERENCES portfolio.person(person_id) ON DELETE CASCADE,
     kind_id INT NOT NULL REFERENCES portfolio.achievement_kind(kind_id) ON DELETE NO ACTION,
     event_id INT REFERENCES portfolio.event(event_id) ON DELETE NO ACTION,
@@ -98,7 +98,7 @@ CREATE TABLE portfolio.achievement_direction (
 
 -- 10
 CREATE TABLE portfolio.change_log (
-    log_id INT PRIMARY KEY,
+    log_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     achievement_id INT NOT NULL REFERENCES portfolio.achievement(achievement_id) ON DELETE CASCADE,
     old_status VARCHAR(20) CHECK (old_status IS NULL OR old_status IN ('pending','confirmed','rejected')),
     new_status VARCHAR(20) NOT NULL CHECK (new_status IN ('pending','confirmed','rejected')),

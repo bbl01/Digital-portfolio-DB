@@ -8,4 +8,3 @@ copy portfolio.event (event_id,name,event_type_id,event_level,event_date) FROM '
 copy portfolio.achievement (achievement_id,person_id,kind_id,event_id,achieved_date,place,points_awarded,status,created_at) FROM 'D:\GITHUB\Digital-portfolio-DB\data\achievement.csv' WITH (FORMAT csv, HEADER true, DELIMITER ',', ENCODING 'UTF8');
 copy portfolio.achievement_direction (achievement_id,direction_id) FROM 'D:\GITHUB\Digital-portfolio-DB\data\achievement_direction.csv' WITH (FORMAT csv, HEADER true, DELIMITER ',', ENCODING 'UTF8');
 copy portfolio.change_log (log_id,achievement_id,old_status,new_status,changed_at,actor_role,note) FROM 'D:\GITHUB\Digital-portfolio-DB\data\change_log.csv' WITH (FORMAT csv, HEADER true, DELIMITER ',', ENCODING 'UTF8');
-

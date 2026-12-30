@@ -176,13 +176,13 @@
 
 | Таблица | Количество записей |
 |---|---:|
-| school | 25–30 |
-| study_direction | 15–20 |
-| achievement_kind | 12–15 |
-| event_type | 6–10 |
-| person | 120–150 |
-| person_direction_interest | 250–450 |
-| event | 40–60 |
+| school | 60 |
+| study_direction | 60 |
+| achievement_kind | 60 |
+| event_type | 60 |
+| person | 60 |
+| person_direction_interest | 60 |
+| event | 60 |
 | achievement | 300–400 |
 | achievement_direction | 400–700 |
 | change_log | 300–600 |
